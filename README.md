@@ -25,7 +25,7 @@ Selecciona el kernel de `.venv` y ejecuta [1_Crear_Carpetas.ipynb](scripts/1_Cre
 | 5. MongoDB | Colección `SaludDigital_2026.pacientes` | [Verificada](scripts/5_Loading_MongoDB.ipynb) |
 | 6. Análisis | Pacientes por servicio, sexo, edades y montos por distrito | [Verificada](scripts/6_Reportes.ipynb) |
 
-[Ver las seis capturas de GitHub y las cinco validaciones de Jenkins](EVIDENCIAS.md).
+[Capturas de GitHub](git/) · [Validaciones de Jenkins](ci/)
 
 ## Reproducir el análisis
 
