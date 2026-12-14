@@ -115,6 +115,24 @@ La ejecución documentada utilizó **MongoDB local**. El archivo [`.env.example`
 
 Usa una colección exclusiva para la práctica. El notebook actualiza los identificadores coincidentes y conserva los documentos ajenos al CSV. Mantén las credenciales en `.env`, excluido del control de versiones.
 
+### 3. Ejecutar el orquestador
+
+Desde la raíz del proyecto, ejecuta [main.py](main.py) en PowerShell para completar las seis fases sin abrir los notebooks uno por uno.
+
+```powershell
+.\.venv\Scripts\python.exe main.py
+```
+
+El programa usa el destino definido en `.env`. Regenera los CSV y los cuatro PNG, muestra los conteos en la terminal y conserva los notebooks y las capturas originales. Para explorar el selector interactivo, abre el notebook 6 en VS Code.
+
+| Opción | Cuándo usarla |
+|---|---|
+| `main.py --sin-mongo` | Generar datos, limpiarlos y producir reportes sin conexión ni archivo `.env`. |
+| `main.py --desde 4` | Repetir el ETL, la carga y los reportes a partir de `data/pacientes.csv`. |
+| `main.py --desde 6` | Regenerar solo los reportes a partir de `database/pacientes_clean.csv`. |
+
+Si una fase falla, el programa se detiene. Corrige la causa y añade `--desde N` al comando original, sustituyendo `N` por el número de la fase que falló.
+
 ## 📁 Estructura del proyecto
 
 ```text
@@ -126,6 +144,7 @@ SaludDigital_2026/
 ├── reports/          Tres gráficos y una tabla de promedios
 ├── git/              Capturas de los seis commits de desarrollo
 ├── ci/               Validaciones y capturas de Jenkins
+├── main.py           Orquestador de los seis notebooks
 ├── .env.example      Configuración de ejemplo sin credenciales
 ├── requirements.txt  Dependencias de Python
 └── README.md         Guía del proyecto
