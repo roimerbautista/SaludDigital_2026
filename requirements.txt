@@ -1,0 +1,10 @@
+pandas
+numpy
+matplotlib
+ipympl
+ipywidgets
+pymongo
+python-dotenv
+ipykernel
+nbformat
+nbclient
