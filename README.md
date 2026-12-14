@@ -1,18 +1,37 @@
-# SaludDigital 2026
+<div align="center">
+  <img src="assets/salud-digital-banner.svg" alt="Salud Digital 2026 · Centro Médico Bienestar" width="100%">
 
-**Análisis de pacientes y servicios del Centro Médico Bienestar** · Proyecto académico con datos sintéticos
+  <p><strong>¿Qué servicios concentran más atenciones y cómo varían los montos entre distritos?</strong><br>
+  Análisis de 100 000 registros simulados con Python, MongoDB y Jenkins.</p>
 
-[Resultados](#resultados) · [Calidad de los datos](#calidad-de-los-datos) · [Reproducción](#reproducción) · [Notebooks y evidencias](#notebooks-y-evidencias) · [Jenkins](#jenkins)
+  <p>
+    <img src="https://img.shields.io/badge/Python-3.12-3776AB?style=flat-square&amp;logo=python&amp;logoColor=white" alt="Python 3.12">
+    <img src="https://img.shields.io/badge/pandas-150458?style=flat-square&amp;logo=pandas&amp;logoColor=white" alt="pandas">
+    <img src="https://img.shields.io/badge/NumPy-013243?style=flat-square&amp;logo=numpy&amp;logoColor=white" alt="NumPy">
+    <img src="https://img.shields.io/badge/MongoDB-167D55?style=flat-square&amp;logo=mongodb&amp;logoColor=white" alt="MongoDB">
+    <img src="https://img.shields.io/badge/Matplotlib-24559B?style=flat-square" alt="Matplotlib">
+    <img src="https://img.shields.io/badge/Jenkins-5%2F5-007D73?style=flat-square&amp;logo=jenkins&amp;logoColor=white" alt="Jenkins · 5 validaciones superadas">
+  </p>
+</div>
 
-¿Qué servicios concentran más atenciones y cuánto varía el monto promedio entre distritos? SaludDigital responde estas preguntas con un flujo reproducible que genera datos en Python, los depura con pandas y contrasta los resultados con MongoDB.
+## 🧭 Navegación
+
+[Proyecto](#-sobre-el-proyecto) · [Resultados](#-resultados) · [Flujo y evidencias](#-flujo-de-trabajo) · [ETL](#-calidad-de-los-datos) · [Primeros pasos](#-primeros-pasos) · [Estructura](#-estructura-del-proyecto) · [Jenkins](#-jenkins) · [Autor](#-autor)
+
+## 🏥 Sobre el proyecto
+
+El Centro Médico Bienestar busca identificar los servicios con más demanda y comparar el monto medio de las atenciones por distrito. El proyecto simula el proceso completo, desde la generación de registros con errores hasta la consulta en MongoDB y la visualización interactiva por distrito.
+
+> [!NOTE]
+> Todos los datos son ficticios. Cada paciente tiene una sola atención simulada entre el 1 de enero y el 1 de diciembre de 2026. Los montos se generaron al azar.
 
 | Registros de origen | Pacientes válidos | Edad mediana | Monto medio por atención |
 |---:|---:|---:|---:|
 | 100 000 | 98 700 | 48 años | S/ 224,59 |
 
-## Resultados
+## 📊 Resultados
 
-**Medicina general y odontología reúnen el 51,5 % de las atenciones.** Entre ambas suman 50 836 pacientes. Medicina general atiende a 30 397, casi 10 000 más que odontología. En un ejercicio de planificación de turnos, estos dos servicios serían el primer punto de revisión.
+**Medicina general y odontología reúnen el 51,5 % de las atenciones.** Entre ambas suman 50 836 pacientes. Medicina general registra 30 397 atenciones y odontología, 20 439. Para planificar turnos en este escenario, convendría revisar primero la capacidad de estos dos servicios.
 
 ![Pacientes por servicio. Medicina general encabeza la distribución con 30 397 pacientes, seguida de odontología con 20 439.](reports/pacientes_atendidos_por_servicio.png)
 
@@ -27,9 +46,18 @@ Los promedios de los seis distritos identificados se encuentran entre **S/ 223,9
 
 ![Tabla de pacientes y monto medio por distrito, ordenada de mayor a menor promedio](reports/promedio_de_montos_por_distrito.png)
 
-> **Alcance del análisis.** Cada paciente simulado tiene una sola atención, fechada entre el 1 de enero y el 1 de diciembre de 2026. Los montos se generaron al azar. Estos resultados permiten evaluar el procesamiento de datos, pero no estimar la demanda real ni explicar diferencias de precios.
+## 🔄 Flujo de trabajo
 
-## Calidad de los datos
+| Fase | Notebook | Resultado verificable | GitHub |
+|---|---|---|---|
+| 01 | [Crear carpetas](scripts/1_Crear_Carpetas.ipynb) | Seis directorios de trabajo | [Captura 1](git/1er_commit.png) |
+| 02 | [Definir el esquema](scripts/2_Crear_Estructura.ipynb) | [Cabecera con ocho campos](data/base.csv) | [Captura 2](git/2do_commit.png) |
+| 03 | [Simular pacientes](scripts/3_Generar_Data_Turismo.ipynb) | 100 000 registros con errores controlados | [Captura 3](git/3er_commit.png) |
+| 04 | [Limpiar y validar](scripts/4_Proceso_ETL.ipynb) | 98 700 pacientes únicos | [Captura 4](git/4to_commit.png) |
+| 05 | [Cargar y consultar](scripts/5_Loading_MongoDB.ipynb) | Conteos coincidentes en MongoDB y pandas | [Captura 5](git/5to_commit.png) |
+| 06 | [Generar reportes](scripts/6_Reportes.ipynb) | Tres gráficos, una tabla y un filtro por distrito | [Captura 6](git/6to_commit.png) |
+
+## 🧹 Calidad de los datos
 
 El [proceso ETL](scripts/4_Proceso_ETL.ipynb) elimina primero las copias exactas. Así, un registro repetido con un valor inválido no se descuenta dos veces.
 
@@ -57,7 +85,7 @@ En la colección `SaludDigital_2026.pacientes`, pega este filtro en la pestaña 
 
 **Resultado esperado: 1 956 pacientes.** El [notebook de carga](scripts/5_Loading_MongoDB.ipynb) contrasta este conteo y los totales por servicio con pandas. El índice único sobre `id_paciente` permite actualizar registros existentes al repetir la carga.
 
-## Reproducción
+## 🚀 Primeros pasos
 
 **Para explorar los resultados**, abre los [cuatro reportes](reports/) directamente en GitHub. Si quieres filtrar por distrito, prepara el entorno y ejecuta solo el [notebook 6](scripts/6_Reportes.ipynb). Lee el CSV limpio incluido en el repositorio y funciona sin MongoDB. El selector interactivo requiere una sesión activa de Jupyter.
 
@@ -87,20 +115,23 @@ La ejecución documentada utilizó **MongoDB local**. El archivo [`.env.example`
 
 Usa una colección exclusiva para la práctica. El notebook actualiza los identificadores coincidentes y conserva los documentos ajenos al CSV. Mantén las credenciales en `.env`, excluido del control de versiones.
 
-## Notebooks y evidencias
+## 📁 Estructura del proyecto
 
-| Fase | Notebook | Resultado verificable | GitHub |
-|---|---|---|---|
-| 01 | [Crear carpetas](scripts/1_Crear_Carpetas.ipynb) | Seis directorios de trabajo | [Captura 1](git/1er_commit.png) |
-| 02 | [Definir el esquema](scripts/2_Crear_Estructura.ipynb) | [Cabecera con ocho campos](data/base.csv) | [Captura 2](git/2do_commit.png) |
-| 03 | [Simular pacientes](scripts/3_Generar_Data_Turismo.ipynb) | 100 000 registros con errores controlados | [Captura 3](git/3er_commit.png) |
-| 04 | [Limpiar y validar](scripts/4_Proceso_ETL.ipynb) | 98 700 pacientes únicos | [Captura 4](git/4to_commit.png) |
-| 05 | [Cargar y consultar](scripts/5_Loading_MongoDB.ipynb) | Conteos coincidentes en MongoDB y pandas | [Captura 5](git/5to_commit.png) |
-| 06 | [Generar reportes](scripts/6_Reportes.ipynb) | Tres gráficos, una tabla y un filtro por distrito | [Captura 6](git/6to_commit.png) |
+```text
+SaludDigital_2026/
+├── assets/           Portada del proyecto
+├── data/             Esquema y registros simulados
+├── database/         CSV limpio para MongoDB y los reportes
+├── scripts/          Seis notebooks ejecutables
+├── reports/          Tres gráficos y una tabla de promedios
+├── git/              Capturas de los seis commits de desarrollo
+├── ci/               Validaciones y capturas de Jenkins
+├── .env.example      Configuración de ejemplo sin credenciales
+├── requirements.txt  Dependencias de Python
+└── README.md         Guía del proyecto
+```
 
-El archivo del tercer notebook conserva el nombre indicado en la consigna. Su contenido genera exclusivamente datos simulados de pacientes.
-
-## Jenkins
+## ⚙ Jenkins
 
 Los cinco trabajos se iniciaron manualmente en Jenkins y finalizaron con **SUCCESS** sobre la [revisión `bbc19be`](https://github.com/roimerbautista/SaludDigital_2026/commit/bbc19be5cca516c2a6ec3f6ce4e38061a16fd9e2). Cada trabajo obtuvo la rama `main` y ejecutó una comprobación del [script de validación](ci/validar.sh) en Linux. La conexión a MongoDB se comprobó por separado en el notebook 5.
 
@@ -112,8 +143,8 @@ Los cinco trabajos se iniciaron manualmente en Jenkins y finalizaron con **SUCCE
 | `sh ci/validar.sh 4` | Unicidad, campos obligatorios y rangos de los datos limpios | [ETL](ci/job_jenkins4.png) |
 | `sh ci/validar.sh 5` | Cantidad, formato y tamaño de los cuatro PNG | [Reportes](ci/job_jenkins5.png) |
 
----
+## 👤 Autor
 
-**Desarrollo** · [@roimerbautista](https://github.com/roimerbautista)
+**[Juan Roimer Bautista Huingo](https://github.com/roimerbautista)**
 
-**Caso académico** · Jaime Llanos Bardales · Centro Médico Bienestar 2026
+Caso académico de Jaime Llanos Bardales · Big Data · Diciembre de 2026

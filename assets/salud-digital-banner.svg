@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="340" viewBox="0 0 1200 340" role="img" aria-labelledby="title description">
+  <title id="title">Salud Digital 2026</title>
+  <desc id="description">Datos, análisis y visualización para un proyecto educativo de salud digital.</desc>
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1830"/>
+      <stop offset="1" stop-color="#123b56"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#43d9c5"/>
+      <stop offset="1" stop-color="#83f0ca"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="340" rx="26" fill="url(#background)"/>
+  <circle cx="1090" cy="48" r="180" fill="#ffffff" opacity=".035"/>
+  <circle cx="980" cy="344" r="205" fill="#43d9c5" opacity=".06"/>
+  <path d="M0 286C220 250 380 354 650 292s350-55 550-8v56H0z" fill="#071426" opacity=".45"/>
+  <path d="M0 298C230 264 370 357 650 304s370-49 550-7" fill="none" stroke="#43d9c5" stroke-opacity=".23" stroke-width="2"/>
+
+  <g font-family="Inter,Segoe UI,Arial,sans-serif">
+    <text x="78" y="106" fill="#83f0ca" font-size="16" font-weight="700" letter-spacing="4">BIG DATA   /   SALUD   /   2026</text>
+    <text x="74" y="180" fill="#f3f7fb" font-size="57" font-weight="750" letter-spacing="1">SALUD DIGITAL</text>
+    <rect x="78" y="207" width="76" height="4" rx="2" fill="url(#accent)"/>
+    <text x="78" y="251" fill="#c6d6e2" font-size="22" font-weight="400">Centro Médico Bienestar  ·  Pacientes y servicios</text>
+  </g>
+
+
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="807" y="66" width="286" height="185" rx="22" fill="#0e263e" stroke="#c5e5ee" stroke-width="5"/>
+    <path d="M832 110H1068M832 158H1068M832 206H1068M868 88V228M919 88V228M970 88V228M1021 88V228" stroke="#64cbcc" opacity=".15" stroke-width="2"/>
+    <path d="M832 166H877L890 146L906 184L928 106L951 207L971 154L984 166H1059" stroke="url(#accent)" stroke-width="6"/>
+    <circle cx="1059" cy="166" r="7" fill="#83f0ca"/>
+    <path d="M933 254L927 277M967 254L973 277M898 277H1002" stroke="#c5e5ee" stroke-width="5"/>
+    <circle cx="1081" cy="78" r="43" fill="#10515c" stroke="#83f0ca" stroke-width="3"/>
+    <path d="M1081 59V97M1062 78H1100" stroke="#a1ffda" stroke-width="12"/>
+  </g>
+</svg>
