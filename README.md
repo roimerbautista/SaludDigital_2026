@@ -25,7 +25,7 @@ Selecciona el kernel de `.venv` y ejecuta [1_Crear_Carpetas.ipynb](scripts/1_Cre
 | 5. MongoDB | Colección `SaludDigital_2026.pacientes` | [Verificada](scripts/5_Loading_MongoDB.ipynb) |
 | 6. Análisis | Pacientes por servicio, sexo, edades y montos por distrito | [Verificada](scripts/6_Reportes.ipynb) |
 
-La validación con Jenkins se documentará en [la guía de evidencias](EVIDENCIAS.md).
+[Ver las seis capturas de GitHub y las cinco validaciones de Jenkins](EVIDENCIAS.md).
 
 ## Reproducir el análisis
 
@@ -45,4 +45,4 @@ Medicina general concentra 30 397 pacientes (30,8 %), seguida de odontología co
 
 ## Integración continua
 
-Cinco jobs de Jenkins validan el repositorio en un agente Linux con Git. Cada job obtiene la rama main y ejecuta `sh ci/validar.sh N`, con N de 1 a 5, para comprobar estructura, esquema, generación, datos limpios e imágenes. La carga en MongoDB se verifica en el notebook 5 y no necesita credenciales en Jenkins.
+Cinco jobs de Jenkins validan el repositorio en un agente Linux con Git. Al iniciarlo, cada job obtiene la rama main y ejecuta `sh ci/validar.sh N`, con N de 1 a 5, para comprobar estructura, esquema, generación, datos limpios e imágenes. La carga en MongoDB se verifica en el notebook 5 y no necesita credenciales en Jenkins.
