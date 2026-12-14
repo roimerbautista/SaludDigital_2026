@@ -20,7 +20,7 @@ Selecciona el kernel de `.venv` y ejecuta [1_Crear_Carpetas.ipynb](scripts/1_Cre
 |---|---|---|
 | 1. Estructura | Carpetas para datos, informes, código y evidencias | Verificada |
 | 2. Esquema | Ocho columnas en `data/base.csv` | [Verificada](scripts/2_Crear_Estructura.ipynb) |
-| 3. Simulación | 100 000 registros en `data/pacientes.csv` | Pendiente |
+| 3. Simulación | 100 000 registros en `data/pacientes.csv` | [Verificada](scripts/3_Generar_Data_Turismo.ipynb) |
 | 4. ETL | Datos validados en `database/pacientes_clean.csv` | Pendiente |
 | 5. MongoDB | Colección `SaludDigital_2026.pacientes` | Pendiente |
 | 6. Análisis | Pacientes por servicio, sexo, edades y montos por distrito | Pendiente |
